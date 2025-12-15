@@ -21,6 +21,7 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
     ];
@@ -61,4 +62,19 @@ class User extends Authenticatable
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
+
+    public function proyectos()
+    {
+        return $this->hasMany(Proyecto::class);
+    }
+
+
+
+
+
+
+
+
+
+
 }

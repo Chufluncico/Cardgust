@@ -45,7 +45,8 @@ return [
     |
     */
 
-    'username' => 'email',
+    /* Hay que definir el nombre del campo utilizado al hacer login */
+    'username' => 'login',
 
     'email' => 'email',
 
@@ -149,11 +150,13 @@ return [
         Features::emailVerification(),
         // Features::updateProfileInformation(),
         // Features::updatePasswords(),
+        /*
         Features::twoFactorAuthentication([
             'confirm' => true,
             'confirmPassword' => true,
             // 'window' => 0,
         ]),
+        */
     ],
 
 ];

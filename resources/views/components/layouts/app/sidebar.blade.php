@@ -5,10 +5,15 @@
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky stashable class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-            <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
+            <div class="flex justify-between lg:hidden">
+                <a href="{{ route('dashboard') }}" class="me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
+                    <x-app-logo title=""/>
+                </a>
+                <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
+            </div>
 
-            <a href="{{ route('dashboard') }}" class="me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
-                <x-app-logo />
+            <a href="{{ route('dashboard') }}" class="max-lg:hidden me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
+                <x-app-logo title="Cardgust" />
             </a>
 
             <flux:navlist variant="outline">
@@ -52,7 +57,7 @@
 
                                 <div class="grid flex-1 text-start text-sm leading-tight">
                                     <span class="truncate font-semibold">{{ auth()->user()->name }}</span>
-                                    <span class="truncate text-xs">{{ auth()->user()->email }}</span>
+                                    <span class="truncate text-xs">{{'@'}}{{ auth()->user()->username }}</span>
                                 </div>
                             </div>
                         </div>
@@ -102,7 +107,7 @@
 
                                 <div class="grid flex-1 text-start text-sm leading-tight">
                                     <span class="truncate font-semibold">{{ auth()->user()->name }}</span>
-                                    <span class="truncate text-xs">{{ auth()->user()->email }}</span>
+                                    <span class="truncate text-xs">{{'@'}}{{ auth()->user()->username }}</span>
                                 </div>
                             </div>
                         </div>

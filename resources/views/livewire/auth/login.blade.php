@@ -6,18 +6,19 @@
         <x-auth-session-status class="text-center" :status="session('status')" />
 
         <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
+        <!-- <form method="POST" action="/login" class="flex flex-col gap-6"> -->
             @csrf
 
-            <!-- Email Address -->
+            <!-- Email o Username -->
             <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
+                name="login"
+                :label="__('Username or Email address')"
+                :value="old('login')"
+                type="text"
                 required
                 autofocus
-                autocomplete="email"
-                placeholder="email@example.com"
+                autocomplete="login"
+                placeholder="username / email"
             />
 
             <!-- Password -->

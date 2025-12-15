@@ -8,6 +8,7 @@ use Livewire\Volt\Component;
 
 new class extends Component {
     public string $name = '';
+    public string $username = '';
     public string $email = '';
 
     /**
@@ -15,7 +16,8 @@ new class extends Component {
      */
     public function mount(): void
     {
-        $this->name = Auth::user()->name;
+        $this->name = Auth::user()->name ?? '';
+        $this->username = Auth::user()->username;
         $this->email = Auth::user()->email;
     }
 
@@ -27,8 +29,15 @@ new class extends Component {
         $user = Auth::user();
 
         $validated = $this->validate([
-            'name' => ['required', 'string', 'max:255'],
-
+            'name' => ['nullable', 'string', 'max:255'],
+            'username' => [
+                'required',
+                'string',
+                'min:3',
+                'max:32',
+                'alpha_dash:ascii',
+                Rule::unique(User::class)->ignore($user->id),
+            ],
             'email' => [
                 'required',
                 'string',
@@ -74,10 +83,13 @@ new class extends Component {
 
     <x-settings.layout :heading="__('Profile')" :subheading="__('Update your name and email address')">
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
-            <flux:input wire:model="name" :label="__('Name')" type="text" required autofocus autocomplete="name" />
+            
+            <flux:input wire:model="name" :label="__('Name')" type="text" autofocus autocomplete="name" />
+
+            <flux:input wire:model="username" :label="__('User name')" type="text" disabled required autocomplete="username" />
 
             <div>
-                <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
+                <flux:input wire:model="email" :label="__('Email')" type="email" disabled required autocomplete="email" />
 
                 @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail &&! auth()->user()->hasVerifiedEmail())
                     <div>

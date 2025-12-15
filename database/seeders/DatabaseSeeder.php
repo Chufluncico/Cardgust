@@ -19,9 +19,14 @@ class DatabaseSeeder extends Seeder
             ['email' => 'test@example.com'],
             [
                 'name' => 'Test User',
+                'username' => 'test',
                 'password' => 'password',
                 'email_verified_at' => now(),
             ]
         );
+
+        $this->call([
+            CreateUsersSeeder::class,
+        ]);
     }
 }
