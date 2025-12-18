@@ -16,7 +16,10 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->string('name');
             $table->unique(['user_id', 'name']);
+            $table->string('slug');
+            $table->unique(['user_id', 'slug']);
             $table->text('description')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

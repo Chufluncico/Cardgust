@@ -8,6 +8,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use App\Models\Proyecto;
+
 
 class User extends Authenticatable
 {
@@ -63,6 +65,9 @@ class User extends Authenticatable
             ->implode('');
     }
 
+    /**
+     * El usuario puede tener varios proyectos
+     */
     public function proyectos()
     {
         return $this->hasMany(Proyecto::class);
