@@ -6,7 +6,7 @@
 
 @php
     if ($variant === 'solid') {
-        throw new \Exception('The "solid" variant is not supported in Lucide.');
+        //throw new \Exception('The "solid" variant is not supported in Lucide.');
     }
 
     $classes = Flux::classes('shrink-0')->add(
@@ -22,6 +22,7 @@
         'outline' => 2,
         'mini' => 2.25,
         'micro' => 2.5,
+        default => 2,
     };
 @endphp
 
