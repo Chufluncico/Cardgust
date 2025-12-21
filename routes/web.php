@@ -3,14 +3,30 @@
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProyectoController;
+use App\Http\Controllers\ExploreController;
+
+
+
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
+/*
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
+*/
+
+Route::middleware(['auth'])
+    ->get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
+
+Route::get('/explore', [ExploreController::class, 'index'])
+    ->name('explore');
+
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
@@ -18,7 +34,6 @@ Route::middleware(['auth'])->group(function () {
     Volt::route('settings/profile', 'settings.profile')->name('profile.edit');
     Volt::route('settings/password', 'settings.password')->name('user-password.edit');
     Volt::route('settings/appearance', 'settings.appearance')->name('appearance.edit');
-
     Volt::route('settings/two-factor', 'settings.two-factor')
         ->middleware(
             when(
@@ -30,3 +45,22 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 });
+
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('/project', [ProyectoController::class, 'store'])
+        ->name('proyectos.store');
+        
+    Route::get('/project/new', [ProyectoController::class, 'create'])
+        ->name('proyectos.create');
+
+    Route::get('/{user:username}/{proyecto:slug}', [ProyectoController::class, 'show'])
+        ->name('proyectos.show');
+
+    Route::get('/{user:username}/{proyecto:slug}/edit', [ProyectoController::class, 'edit'])
+        ->name('proyectos.edit');
+
+
+});
+
+

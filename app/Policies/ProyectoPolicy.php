@@ -21,7 +21,7 @@ class ProyectoPolicy
      */
     public function view(User $user, Proyecto $proyecto): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -29,7 +29,7 @@ class ProyectoPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**

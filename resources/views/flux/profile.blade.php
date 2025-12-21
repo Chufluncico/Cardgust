@@ -34,7 +34,7 @@ $classes = Flux::classes()
             {{ $avatar }}
         <?php else: ?>
             <?php $avatarAttributes = Flux::attributesAfter('avatar:', $attributes, ['src' => $avatar, 'size' => 'sm', 'circle' => $circle, 'name' => $name, 'initials' => $initials]); ?>
-            <flux:avatar :attributes="$avatarAttributes" />
+            <flux:avatar :attributes="$avatarAttributes" class="bg-zinc-200 text-black dark:bg-zinc-500 dark:text-white" />
         <?php endif; ?>
     </div>
 

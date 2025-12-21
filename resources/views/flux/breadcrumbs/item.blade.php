@@ -12,20 +12,21 @@
 @php
 $classes = Flux::classes()
     ->add('flex items-center')
-    ->add('text-sm font-medium')
+    ->add('text-base font-normal')
     ->add('group/breadcrumb')
     ;
 
 $linkClasses = Flux::classes()
-    ->add('text-zinc-800 dark:text-white')
-    ->add('hover:underline decoration-zinc-800/20 underline-offset-4');
+    ->add('text-zinc-700 dark:text-white')
+    //->add('hover:underline decoration-zinc-800/20 underline-offset-4');
+    ->add('px-1 rounded hover:bg-zinc-200 hover:dark:bg-zinc-800');
 
 $staticTextClasses = Flux::classes()
-    ->add('text-gray-500 dark:text-white/80')
+    ->add('px-1 text-zin-800 dark:text-white/80')
     ;
 
 $separatorClasses = Flux::classes()
-    ->add('mx-1 text-zinc-300 dark:text-white/80')
+    ->add('mx-0 text-zinc-400 dark:text-white/80')
     ->add('group-last/breadcrumb:hidden')
     ;
 
