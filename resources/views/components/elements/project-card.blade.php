@@ -21,17 +21,23 @@
 
 <div class="relative">
     <flux:card :size="$size" :icon="$icon" :iconVariant="$iconVariant" :iconClass="$iconClass" {{ $attributes }}>
+        @can('update', $proyecto)
         <flux:dropdown position="bottom" align="end" class="absolute top-2 right-2 z-5">
             <flux:button size="sm" variant="subtle" icon:trailing="ellipsis-vertical" class="text-[var(--color-accent-invert)] hover:text-[var(--color-accent-invert-hover)] rounded-full!"></flux:button>
             <flux:navmenu>
-                @can('update', $proyecto)        
-                    <flux:navmenu.item href="{{ route('proyectos.edit', [$proyecto->user->username, $proyecto->slug]) }}" icon="pencil-square">Edit</flux:navmenu.item>
-                @endcan
+                <flux:navmenu.item href="{{ route('proyectos.edit', [$proyecto->user->username, $proyecto->slug]) }}" icon="pencil-square">Edit</flux:navmenu.item>
                 @can('update', $proyecto)
-                    <flux:navmenu.item href="#" icon="trash" variant="danger">Delete</flux:navmenu.item>
+                <x-elements.project-delete :proyecto="$proyecto" />
                 @endcan
             </flux:navmenu>
         </flux:dropdown>
+        @else
+        <span class="absolute top-2 right-2 z-5">
+            <flux:tooltip content="Pin this project to your dashboard" position="top">
+                <flux:button href="#" size="sm" variant="subtle" icon:trailing="pin" class="text-[var(--color-accent-invert)] hover:text-[var(--color-accent-invert-hover)] rounded-full! hover:bg-transparent!"></flux:button>
+            </flux:tooltip>
+        </span>
+        @endcan
         <a href="{{ $href}}" >
 
             {{ $slot }}

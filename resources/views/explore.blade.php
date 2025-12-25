@@ -14,7 +14,7 @@
                 </p>
             @else
                 @foreach ($proyectos as $proyecto)
-                    <x-elements.project-card :proyecto="$proyecto" class="bg-[var(--color-accent-contrast)]"
+                    <x-elements.project-card :proyecto="$proyecto" class="h-full bg-[var(--color-accent-contrast)]"
                         icon="folder-open"
                         icon:variant="outline"
                         icon:class="size-8 stroke-[var(--color-accent-content)]"

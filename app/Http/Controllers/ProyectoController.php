@@ -71,9 +71,11 @@ class ProyectoController extends Controller
             abort(404);
         }
         */
+        
         if ($user->cannot('view', $proyecto)) {
             abort(403);
         }
+        
         //$this->authorize('view', $proyecto);
         //return view('proyectos.show', compact('proyecto'));
         return view('proyectos.show', [
@@ -87,11 +89,19 @@ class ProyectoController extends Controller
      */
     public function edit(User $user, Proyecto $proyecto)
     {
-        if ($user->cannot('edit', $proyecto)) {
+        if ($user->cannot('update', $proyecto)) {
             abort(403);
         }
         //$this->authorize('update', $proyecto);
-        return view('proyectos.edit', compact('proyecto'));
+        //return view('proyectos.edit', compact('proyecto'));
+        /*
+        return view('proyectos.edit', [
+            'proyecto' => $proyecto,
+            'owner' => $user,
+        ]);
+        */
+        //return redirect()->route('profile');
+        //return to_route('profile');
     }
 
     /**
@@ -105,9 +115,17 @@ class ProyectoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Proyecto $proyecto)
+    public function destroy(User $user, Proyecto $proyecto)
     {
-        //
+        if ($user->cannot('delete', $proyecto)) {
+            abort(403);
+        }
+
+        $proyecto->delete(); // Soft delete
+
+        return redirect()
+            ->route('dashboard')
+            ->with('status', 'Proyecto eliminado');
     }
 
 

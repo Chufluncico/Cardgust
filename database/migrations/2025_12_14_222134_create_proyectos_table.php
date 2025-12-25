@@ -19,8 +19,8 @@ return new class extends Migration
             $table->string('slug');
             $table->unique(['user_id', 'slug']);
             $table->text('description')->nullable();
-            $table->softDeletes();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -56,11 +56,13 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/{user:username}/{proyecto:slug}', [ProyectoController::class, 'show'])
         ->name('proyectos.show');
-
-    Route::get('/{user:username}/{proyecto:slug}/edit', [ProyectoController::class, 'edit'])
+/*
+    Route::get('/{user:username}/{proyecto:slug}/settings', [ProyectoController::class, 'edit'])
         ->name('proyectos.edit');
+*/
+    Route::delete('/{user:username}/{proyecto:slug}/delete', [ProyectoController::class, 'destroy'])
+    ->name('proyectos.destroy');
 
-
+    Volt::route('/{user:username}/{proyecto:slug}/settings', 'projectsettings.general')->name('proyectos.edit');
 });
-
 

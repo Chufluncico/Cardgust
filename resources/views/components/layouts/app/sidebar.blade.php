@@ -27,13 +27,14 @@
                 </flux:navlist.group>
             </flux:navlist>
             <flux:spacer />
+            <flux:separator />
             <flux:navlist variant="outline">
                 <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
                 {{ __('Repository') }}
                 </flux:navlist.item>
 
-                <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                {{ __('Documentation') }}
+                <flux:navlist.item icon="trash" href="https://laravel.com/docs/starter-kits#livewire">
+                {{ __('Trash') }}
                 </flux:navlist.item>
             </flux:navlist>
             <x-elements.profile-menu name dropdownClass="hidden lg:block" iconTrailing="chevrons-up-down" position="bottom" align="end" />

@@ -16,7 +16,7 @@
                 <flux:text>{{ __('Crea tu primer proyecto para empezar.') }}</flux:text>
             @else
                 @foreach ($proyectos as $proyecto)
-                    <x-elements.project-card :proyecto="$proyecto" class="bg-[var(--color-accent-contrast)]"
+                    <x-elements.project-card :proyecto="$proyecto" class="h-full bg-[var(--color-accent-contrast)]"
                         icon="folder-open"
                         icon:variant="outline"
                         icon:class="size-8 stroke-[var(--color-accent-content)]"
@@ -37,7 +37,7 @@
         
 
         <div class="relative flex mb-6 w-full">
-            <flux:heading size="xl" level="1">{{ __('My bookmarked projects') }}</flux:heading>
+            <flux:heading size="xl" level="1">{{ __('My pinned projects') }}</flux:heading>
         </div>
 
         <div class="grid auto-rows-min gap-4 md:grid-cols-4">
