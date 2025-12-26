@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('project_item_id')->constrained('proyectos_items')->onDelete('cascade');
             $table->text('description')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

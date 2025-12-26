@@ -27,12 +27,7 @@ class MazoController extends Controller
      */
     public function create(Request $request)
     {
-        /*
-        if ($request->user()->cannot('create', ProyectoItem::class)) {
-            abort(403);
-        }        
-    */
-        return view('mazos.create');
+        
     }
 
     /**
@@ -40,24 +35,7 @@ class MazoController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('create', Mazo::class)) {
-            abort(403);
-        }  
-
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-        ]);
-
-        $mazo = Mazo::create([
-            'name' => $validated['name'],
-            'description' => $validated['description'] ?? null,
-        ]);
-
-        return redirect()->route(
-            'mazos.show',
-            [$mazo->user->username]
-        );
+        
     }
 
     /**
@@ -65,13 +43,7 @@ class MazoController extends Controller
      */
     public function show(Mazo $mazo)
     {
-        if ($user->cannot('view', $mazo)) {
-            abort(403);
-        }
-
-        return view('mazos.show', [
-            'mazo' => $mazo,
-        ]);
+        
     }
 
     /**

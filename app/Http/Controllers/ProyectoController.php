@@ -67,24 +67,10 @@ class ProyectoController extends Controller
      */
     public function show(User $user, Proyecto $proyecto)
     {
-        /*
-        if ($proyecto->user_id !== $user->id) {
-            abort(404);
-        }
-        */
-        
         if ($user->cannot('view', $proyecto)) {
             abort(403);
         }
 
-        /*
-        $proyecto->load([
-            'items.deck',
-        ]);
-        */
-        
-        //$this->authorize('view', $proyecto);
-        //return view('proyectos.show', compact('proyecto'));
         return view('proyectos.show', [
             'proyecto' => $proyecto,
             'owner' => $user,
@@ -99,8 +85,7 @@ class ProyectoController extends Controller
         if ($user->cannot('update', $proyecto)) {
             abort(403);
         }
-        //$this->authorize('update', $proyecto);
-        //return view('proyectos.edit', compact('proyecto'));
+        
         $sections = [
             'general',
             'collaborators',
@@ -115,9 +100,6 @@ class ProyectoController extends Controller
             'owner' => $user,
             'section' => $section,
         ]);
-        
-        //return redirect()->route('profile');
-        //return to_route('profile');
     }
 
     /**

@@ -9,17 +9,10 @@ use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\ProyectoItemController;
 
 
-
-
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-/*
-Route::view('dashboard', 'dashboard')
-    ->middleware(['auth', 'verified'])
-    ->name('dashboard');
-*/
 
 Route::middleware(['auth'])
     ->get('/dashboard', [DashboardController::class, 'index'])
@@ -66,7 +59,6 @@ Route::middleware(['auth'])->group(function () {
     ->name('proyectos.destroy');
 
 });
-
 
 
 Route::middleware('auth')->group(function () {
