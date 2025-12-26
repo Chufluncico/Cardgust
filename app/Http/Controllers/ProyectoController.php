@@ -28,6 +28,7 @@ class ProyectoController extends Controller
         if ($request->user()->cannot('create', Proyecto::class)) {
             abort(403);
         }        
+        
         return view('proyectos.create');
     }
 
@@ -75,6 +76,12 @@ class ProyectoController extends Controller
         if ($user->cannot('view', $proyecto)) {
             abort(403);
         }
+
+        /*
+        $proyecto->load([
+            'items.deck',
+        ]);
+        */
         
         //$this->authorize('view', $proyecto);
         //return view('proyectos.show', compact('proyecto'));

@@ -1,6 +1,7 @@
 <x-layouts.wide
     :title="__('Cardgust') . 'New project'"
     :breadcrumbs="[
+        ['label' => auth()->user()->username, 'url' => route('explore') . '?user=' . auth()->user()->username],
         ['label' => 'New project'],
     ]"
 >

@@ -5,6 +5,16 @@
         ['label' => $proyecto->name],
     ]"
     :proyecto="$proyecto"
+    :actions="[
+        [
+            'href' => route('proyectos.edit', [$proyecto->user->username, $proyecto->slug, 'general']),
+            'icon' => 'cog-6-tooth',
+            'iconVariant' => 'solid',
+            'iconClass' => 'size-5',
+            'texto' => 'Settings',
+            'class'=> 'ms-2'
+        ],
+    ]"
 >
 
 <section class="flex items-start lg:px-8 max-md:flex-col gap-10">
@@ -36,9 +46,9 @@
                     <flux:button icon:trailing="chevron-down" size="sm" variant="primary" class="ms-2">Add new</flux:button>
                 </flux:tooltip>
                 <flux:menu>
-                    <flux:menu.item icon="square-3-stack-3d">deck</flux:menu.item>
-                    <flux:menu.item icon="plus">New glosary</flux:menu.item>
-                    <flux:menu.item icon="plus">New gallery</flux:menu.item>
+                    <flux:menu.item href="{{ route('mazos.create', [$proyecto->user->username, $proyecto->slug]) }}" icon="square-3-stack-3d">Deck</flux:menu.item>
+                    <flux:menu.item href="{{ route('glosarios.create', [$proyecto->user->username, $proyecto->slug]) }}" icon="table-cells">Glossary</flux:menu.item>
+                    <flux:menu.item icon="plus">Gallery</flux:menu.item>
                 </flux:menu>
             </flux:dropdown>
             @endcan
@@ -56,15 +66,32 @@
                 </thead>
 
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-700">
-                  <tr class="">
-                    <td class="px-4 py-2 whitespace-nowrap">Nandor the Relentless</td>
-                    <td class="px-4 py-2 whitespace-nowrap text-right text-xs text-zinc-600 dark:text-zinc-400">04/06/1262</td>
-                  </tr>
+                    @forelse ($proyecto->items as $item)
+                        <tr class="">
+                        @switch($item->type)
+                            @case('deck')
+                                <td class="px-4 py-2 whitespace-nowrap flex">
+                                    <flux:icon name="square-3-stack-3d" variant="outline" class="me-2"/>
+                                    <flux:link href="#" variant="subtle">{{ $item->name }}</flux:link>
+                                </td>
+                                <td class="px-4 py-2 whitespace-nowrap text-right text-xs text-zinc-600 dark:text-zinc-400">{{ $item->created_at }}</td>
+                                @break
+                            @case('glossary')
+                                <td class="px-4 py-2 whitespace-nowrap flex">
+                                    <flux:icon name="table-cells" variant="outline" class="me-2"/>
+                                    <flux:link href="#" variant="subtle">{{ $item->name }}</flux:link>
+                                </td>
+                                <td class="px-4 py-2 whitespace-nowrap text-right text-xs text-zinc-600 dark:text-zinc-400">{{ $item->created_at }}</td>
+                                @break
 
-                  <tr class="">
-                    <td class="px-4 py-2 whitespace-nowrap">Nandor the Relentless</td>
-                    <td class="px-4 py-2 whitespace-nowrap text-right text-xs text-zinc-600 dark:text-zinc-400">04/06/1262</td>
-                  </tr>
+                        @endswitch
+                        </tr>
+                    @empty
+                        <tr class="">
+                            <td class="px-4 py-2 italic text-[var(--color-accent-invert)] whitespace-nowrap">Nadaa que mostrar</td>
+                            <td class="px-4 py-2 whitespace-nowrap text-right text-xs text-zinc-600 dark:text-zinc-400"></td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
 

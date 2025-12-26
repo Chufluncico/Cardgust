@@ -6,6 +6,7 @@ use Livewire\Volt\Volt;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProyectoController;
 use App\Http\Controllers\ExploreController;
+use App\Http\Controllers\ProyectoItemController;
 
 
 
@@ -48,6 +49,7 @@ Route::middleware(['auth'])->group(function () {
 
 
 Route::middleware(['auth'])->group(function () {
+
     Route::post('/project', [ProyectoController::class, 'store'])
         ->name('proyectos.store');
         
@@ -62,8 +64,36 @@ Route::middleware(['auth'])->group(function () {
 
     Route::delete('/{user:username}/{proyecto:slug}/delete', [ProyectoController::class, 'destroy'])
     ->name('proyectos.destroy');
-/*
-    Volt::route('/{user:username}/{proyecto:slug}/settings', 'projectsettings.general')->name('proyectos.edit');
-*/
+
 });
 
+
+
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/{user:username}/{proyecto:slug}/decks/new',
+        [ProyectoItemController::class, 'createDeck']
+    )->name('mazos.create');
+
+    Route::post(
+        '/{proyecto:slug}/decks',
+        [ProyectoItemController::class, 'storeDeck']
+    )->name('mazos.store');
+
+});
+
+
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/{user:username}/{proyecto:slug}/glossaries/new',
+        [ProyectoItemController::class, 'createGlossary']
+    )->name('glosarios.create');
+
+    Route::post(
+        '/{proyecto:slug}/glossaries',
+        [ProyectoItemController::class, 'storeGlossary']
+    )->name('glosarios.store');
+
+});

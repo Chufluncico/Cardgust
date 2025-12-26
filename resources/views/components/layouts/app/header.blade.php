@@ -15,31 +15,25 @@
                 <x-app-logo title=""/>
             </a>
 
-            @if (isset($breadcrumbs))
-                <flux:breadcrumbs class="text-nowrapp whitespace-nowrap overflow-hidden text-ellipsis"> 
-                    @foreach ($breadcrumbs as $breadcrumb)
-                        @if (!$loop->last)
-                            <flux:breadcrumbs.item href="{{ $breadcrumb['url'] }}" separator="slash" class="text-sm decoration-zinc-100!">{{ $breadcrumb['label'] }}</flux:breadcrumbs.item>
-                        @else
-                            <flux:breadcrumbs.item separator="slash" class="">
-                            <flux:heading size="l" level="1" class="text-sm whitespace-nowrap overflow-hidden text-ellipsis">{{ $breadcrumb['label'] }}</flux:heading>
-                            </flux:breadcrumbs.item>
-                        @endif
-                    @endforeach
-                </flux:breadcrumbs>
-            @endif            
+            @if ($breadcrumbs)
+                <x-elements.breadcrumbs :breadcrumbs="$breadcrumbs" />
+            @endif           
             
             <flux:spacer />
 
-            @if(isset($proyecto) && $proyecto->user_id == auth()->user()->id)
-                @if(request()->routeIs('proyectos.edit'))
-                    <flux:button href="{{ route('proyectos.show', [$proyecto->user->username, $proyecto->slug]) }}" size="sm" class="ms-2">Volver</flux:button>
-                @else
-                    <flux:button href="{{ route('proyectos.edit', [$proyecto->user->username, $proyecto->slug, 'general']) }}" icon="cog-6-tooth" iconVariant="outline" icon:class="size-5" size="sm" class="ms-2">Settings</flux:button>
-                @endif
-            @elseif(isset($proyecto))
-                <flux:button href="#" icon="pin" size="sm" class="ms-2">Pin</flux:button>
-            @else
+            @if (!empty($actions))
+                @foreach ($actions as $action)
+                    <flux:button
+                        href="{{ $action['href'] ?? null }}"
+                        icon="{{ $action['icon'] ?? null }}"
+                        iconVariant="{{ $action['iconVariant'] ?? 'outline' }}" 
+                        icon:class="{{ $action['iconClass'] ?? '' }}"
+                        size="sm"
+                        class="{{ $action['class'] ?? '' }}"
+                    >
+                        {{ $action['texto'] }}
+                    </flux:button>
+                @endforeach
             @endif
 
         </flux:header>

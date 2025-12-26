@@ -2,6 +2,7 @@
     :title="$title ?? null" 
     :breadcrumbs="$breadcrumbs ?? null" 
     :proyecto="$proyecto ?? null"
+    :actions="$actions ?? null"
 >
     <flux:main>
         {{ $slot }}
