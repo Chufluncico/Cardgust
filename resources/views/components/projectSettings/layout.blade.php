@@ -1,8 +1,8 @@
 <div class="flex items-start max-md:flex-col">
     <div class="me-10 w-full pb-4 md:w-[220px]">
         <flux:navlist>
-            <flux:navlist.item :href="route('proyectos.edit', [$this->user->username, $this->proyecto->slug])" wire:navigate>{{ __('General') }}</flux:navlist.item>
-            <flux:navlist.item :href="route('user-password.edit')" wire:navigate>{{ __('Collaborators') }}</flux:navlist.item>
+            <flux:navlist.item :href="route('proyectos.edit', [$this->user->username, $this->proyecto->slug, 'general'])" wire:navigate>{{ __('General') }}</flux:navlist.item>
+            <flux:navlist.item :href="route('proyectos.edit', [$this->user->username, $this->proyecto->slug, 'collaborators'])" wire:navigate>{{ __('Collaborators') }}</flux:navlist.item>
         </flux:navlist>
     </div>
 

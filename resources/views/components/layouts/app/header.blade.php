@@ -32,7 +32,11 @@
             <flux:spacer />
 
             @if(isset($proyecto) && $proyecto->user_id == auth()->user()->id)
-                <flux:button href="{{ route('proyectos.edit', [$proyecto->user->username, $proyecto->slug]) }}" icon="cog-6-tooth" iconVariant="outline" icon:class="size-5" size="sm" class="ms-2">Settings</flux:button>
+                @if(request()->routeIs('proyectos.edit'))
+                    <flux:button href="{{ route('proyectos.show', [$proyecto->user->username, $proyecto->slug]) }}" size="sm" class="ms-2">Volver</flux:button>
+                @else
+                    <flux:button href="{{ route('proyectos.edit', [$proyecto->user->username, $proyecto->slug, 'general']) }}" icon="cog-6-tooth" iconVariant="outline" icon:class="size-5" size="sm" class="ms-2">Settings</flux:button>
+                @endif
             @elseif(isset($proyecto))
                 <flux:button href="#" icon="pin" size="sm" class="ms-2">Pin</flux:button>
             @else

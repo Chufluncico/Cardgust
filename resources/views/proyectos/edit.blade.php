@@ -1,27 +1,25 @@
-<?php
-
-use Livewire\Volt\Component;
-
-new class extends Component {
-    //
-}; ?>
-
-
 <x-layouts.wide
     :title="__('Cardgust') . ' - ' . $proyecto->name"
     :breadcrumbs="[
         ['label' => $owner->username, 'url' => route('explore') . '?user=' . $owner->username],
         ['label' => $proyecto->name],
     ]"
+    :proyecto="$proyecto"
 >
-<section class="space-y-6">
-    @include('partials.project-settings-heading')
 
-    <x-projectSettings.layout :heading="__('General')" :subheading="__('General settings')">
-        
+@switch($section)
 
-        
-    </x-settings.layout>
-</section>
+    @case('general')
+        <livewire:projectSettings.general :user="$owner" :proyecto="$proyecto" />
+        @break
+
+    @case('collaborators')
+        <livewire:projectSettings.collaborators :user="$owner" :proyecto="$proyecto" />
+        @break
+
+@endswitch
+
+
+
 
 </x-layouts.wide>

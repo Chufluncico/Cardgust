@@ -87,19 +87,28 @@ class ProyectoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(User $user, Proyecto $proyecto)
+    public function edit(User $user, Proyecto $proyecto, string $section)
     {
         if ($user->cannot('update', $proyecto)) {
             abort(403);
         }
         //$this->authorize('update', $proyecto);
         //return view('proyectos.edit', compact('proyecto'));
-        /*
+        $sections = [
+            'general',
+            'collaborators',
+        ];
+
+        if (! in_array($section, $sections, true)) {
+            abort(404);
+        }
+
         return view('proyectos.edit', [
             'proyecto' => $proyecto,
             'owner' => $user,
+            'section' => $section,
         ]);
-        */
+        
         //return redirect()->route('profile');
         //return to_route('profile');
     }

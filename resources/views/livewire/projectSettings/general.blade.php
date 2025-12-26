@@ -5,16 +5,11 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
-
-use Livewire\Attributes\{Layout};
 use Livewire\Volt\Component;
- 
 
 
-new 
-#[Layout('components.layouts.wide')]
-class extends Component {
-
+new class extends Component {
+    
     public Proyecto $proyecto;
     public User $user;
 
@@ -43,6 +38,7 @@ class extends Component {
         $this->description = $proyecto->description;
     }
 
+
     /**
      * Guardar cambios
      */
@@ -64,20 +60,18 @@ class extends Component {
 
         $this->proyecto->update($validated);
 
-        // Redirigir al proyecto
-        $this->redirectRoute(
-            'proyectos.show',
-            [$this->user->username, $this->proyecto->slug]
-        );
+        $this->dispatch('project-updated', name: $this->proyecto->name);
     }
-
 
 
 
 };
 ?>
 
+
+
 <section class="max-w-3xl m-auto flex flex-col ggap-6 space-y-6">
+
     @include('partials.project-settings-heading')
 
     <x-projectSettings.layout
@@ -85,12 +79,11 @@ class extends Component {
         :subheading="__('Update your project details')">
 
         <form wire:submit="update" class="space-y-6 w-full space-y-6">
-
             <!-- Project name -->
             <flux:field>    
                 <flux:label badge="required">Project name</flux:label>  
                 <flux:input.group>    
-                    <flux:input.group.prefix>{{ auth()->user()->username }} / </flux:input.group.prefix>
+                    <flux:input.group.prefix>{{ $this->user->username }} / </flux:input.group.prefix>
                     <flux:input
                     wire:model.defer="name"
                     required
@@ -108,19 +101,20 @@ class extends Component {
                 /> 
                 <flux:description class="mt-0!">255 characters max.</flux:description>
             </flux:field>
-            
 
-            <div class="flex items-center justify-end gap-2">
-                <flux:button href="{{ route('proyectos.show', [$user->username, $proyecto->slug]) }}" size="sm">
-                    Cancel
-                </flux:button>
-                <flux:button type="submit" variant="primary" size="sm" class="font-medium!">
-                    {{ __('Save') }}
-                </flux:button>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center justify-end">
+                    <flux:button size="sm" variant="primary" type="submit" class="w-full font-medium!" data-test="update-profile-button">
+                        {{ __('Save') }}
+                    </flux:button>
+                </div>
+
+                <x-action-message class="me-3" on="project-updated">
+                    {{ __('Saved.') }}
+                </x-action-message>
             </div>
-
-
         </form>
+
     </x-projectSettings.layout>
 
 </section>

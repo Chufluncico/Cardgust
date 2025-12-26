@@ -36,7 +36,7 @@
                     <flux:button icon:trailing="chevron-down" size="sm" variant="primary" class="ms-2">Add new</flux:button>
                 </flux:tooltip>
                 <flux:menu>
-                    <flux:menu.item icon="plus">deck</flux:menu.item>
+                    <flux:menu.item icon="square-3-stack-3d">deck</flux:menu.item>
                     <flux:menu.item icon="plus">New glosary</flux:menu.item>
                     <flux:menu.item icon="plus">New gallery</flux:menu.item>
                 </flux:menu>
@@ -75,21 +75,13 @@
     {{-- Barra lateral derecha --}}
     <div class="w-full md:w-md">
         <flux:heading size="lg" class="font-semibold">About</flux:heading>
-        <flux:text class="text-base mt-2">This information will be displayed publicly.</flux:text>
         @if ($proyecto->description)
             <div class="prose max-w-none">
                 {{ $proyecto->description }}
             </div>
+        @else
+            <flux:text class="text-base italic mt-2">No description, website, or topics provided.</flux:text>
         @endif
-
-        <flux:navlist>
-            <flux:navlist.item :href="route('profile.edit')" wire:navigate>{{ __('Profile') }}</flux:navlist.item>
-            <flux:navlist.item :href="route('user-password.edit')" wire:navigate>{{ __('Password') }}</flux:navlist.item>
-            @if (Laravel\Fortify\Features::canManageTwoFactorAuthentication())
-                <flux:navlist.item :href="route('two-factor.show')" wire:navigate>{{ __('Two-Factor Auth') }}</flux:navlist.item>
-            @endif
-            <flux:navlist.item :href="route('appearance.edit')" wire:navigate>{{ __('Appearance') }}</flux:navlist.item>
-        </flux:navlist>
     </div>
 
 </section>
