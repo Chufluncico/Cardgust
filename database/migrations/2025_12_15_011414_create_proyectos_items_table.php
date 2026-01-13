@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('project_id')->constrained('proyectos')->onDelete('cascade');
             $table->string('type');        // deck, glossary, gallery…
-            $table->string('name');        // nombre visible
             $table->boolean('is_public')->default(true);
             $table->timestamps();
             $table->softDeletes();

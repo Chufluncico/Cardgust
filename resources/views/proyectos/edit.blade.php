@@ -3,7 +3,7 @@
     :breadcrumbs="[
         ['label' => $owner->username, 'url' => route('explore') . '?user=' . $owner->username],
         ['label' => $proyecto->name, 'url' => route('proyectos.show', [$owner->username, $proyecto->slug])],
-        ['label' => 'Settings'],
+        ['label' => 'Settings', 'url' => null],
     ]"
     :proyecto="$proyecto"
     :actions="[
@@ -19,11 +19,11 @@
 @switch($section)
 
     @case('general')
-        <livewire:projectSettings.general :user="$owner" :proyecto="$proyecto" />
+        <livewire:projects.settings.general :user="$owner" :proyecto="$proyecto" />
         @break
 
     @case('collaborators')
-        <livewire:projectSettings.collaborators :user="$owner" :proyecto="$proyecto" />
+        <livewire:projects.settings.collaborators :user="$owner" :proyecto="$proyecto" />
         @break
 
 @endswitch

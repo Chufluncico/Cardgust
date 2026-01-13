@@ -43,12 +43,12 @@ new class extends Component {
 
     @include('partials.project-settings-heading')
 
-    <x-projectSettings.layout
+    <x-settings.projectLayout
         :heading="__('Manage collaborators')"
         :subheading="__('Modify permissions of your collaborators')">
 
         
 
-    </x-projectSettings.layout>
+    </x-settings.projectLayout>
 
 </section>

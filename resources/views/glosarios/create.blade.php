@@ -1,24 +1,11 @@
 <x-layouts.wide
     :title="__('Cardgust') . 'New glossary'"
-    :breadcrumbs="[
-        ['label' => $owner->username, 'url' => route('explore') . '?user=' . $owner->username],
-        ['label' => $proyecto->name, 'url' => route('proyectos.show', [$owner->username, $proyecto->slug])],
-        ['label' => 'New glossary'],
-    ]"
-    :actions="[
-        [
-            'href' => route('proyectos.show', [$proyecto->user->username, $proyecto->slug]),
-            'icon' => '',
-            'texto' => 'Volver',
-            'class'=> 'ms-2'
-        ],
-    ]"
 >
 
 
 <section class="space-y-6">
 
-    <form method="POST" action="{{ route('glosarios.store',[$proyecto->slug]) }}" class="max-w-xl m-auto flex flex-col gap-6">
+    <form method="POST" action="{{ route('glosarios.store',[Auth::user()->username, $proyecto->slug]) }}" class="max-w-xl m-auto flex flex-col gap-6">
         @csrf
         <div class="flex-1 self-stretch max-md:pt-6">
             <flux:heading size="xl" level="1">{{ __('Create a new glossary') }}</flux:heading>

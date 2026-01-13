@@ -7,6 +7,9 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProyectoController;
 use App\Http\Controllers\ExploreController;
 use App\Http\Controllers\ProyectoItemController;
+use App\Http\Controllers\GlosarioController;
+use App\Http\Controllers\MazoController;
+use App\Http\Controllers\CartaController;
 
 
 Route::get('/', function () {
@@ -41,6 +44,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
+/* PROYECTOS */
 Route::middleware(['auth'])->group(function () {
 
     Route::post('/project', [ProyectoController::class, 'store'])
@@ -61,31 +65,55 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
+/* MAZOS */
 Route::middleware('auth')->group(function () {
 
-    Route::get(
-        '/{user:username}/{proyecto:slug}/decks/new',
-        [ProyectoItemController::class, 'createDeck']
-    )->name('mazos.create');
+    Route::get('/{user:username}/{proyecto:slug}/deck/new', [MazoController::class, 'create'])
+        ->name('mazos.create');
 
-    Route::post(
-        '/{proyecto:slug}/decks',
-        [ProyectoItemController::class, 'storeDeck']
-    )->name('mazos.store');
+    Route::post('/{user:username}/{proyecto:slug}/deck/store', [MazoController::class, 'store'])
+        ->name('mazos.store');
+
+    Route::get('/{user:username}/{proyecto:slug}/deck/{mazo}', [MazoController::class, 'show'])
+        ->name('mazos.show');
+
+    Route::get('/{user:username}/{proyecto:slug}/deck/{mazo:slug}/settings/{section}', [MazoController::class, 'edit'])
+        ->name('mazos.edit');
+
+    Route::get('/{user:username}/{proyecto:slug}/deck/{mazo}/design', [MazoController::class, 'showDesign'])
+        ->name('mazos.showDesign');
 
 });
 
 
+/* CARTAS */
+Route::middleware('auth')->group(function () {
+
+    Route::get('/{user:username}/{proyecto:slug}/deck/{mazo:slug}/card/create', [CartaController::class, 'create'])
+        ->name('cartas.create');
+
+    Route::get('/{user:username}/{proyecto:slug}/deck/{mazo:slug}/{carta:slug}/edit', [CartaController::class, 'edit'])
+        ->name('cartas.edit');
+
+});
+
+
+/* GLOSARIOS */
 Route::middleware('auth')->group(function () {
 
     Route::get(
-        '/{user:username}/{proyecto:slug}/glossaries/new',
-        [ProyectoItemController::class, 'createGlossary']
+        '/{user:username}/{proyecto:slug}/glossarie/new',
+        [GlosarioController::class, 'create']
     )->name('glosarios.create');
 
     Route::post(
-        '/{proyecto:slug}/glossaries',
-        [ProyectoItemController::class, 'storeGlossary']
+        '/{user:username}/{proyecto:slug}/glossarie',
+        [GlosarioController::class, 'store']
     )->name('glosarios.store');
+
+    Route::get(
+        '/{user:username}/{proyecto:slug}/glossarie/{glosario}',
+        [GlosarioController::class, 'show']
+    )->name('glosarios.show');
 
 });

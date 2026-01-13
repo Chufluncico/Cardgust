@@ -14,7 +14,12 @@ return new class extends Migration
         Schema::create('mazos', function (Blueprint $table) {
             $table->id();
             $table->foreignId('project_item_id')->constrained('proyectos_items')->onDelete('cascade');
+            $table->foreignId('project_id')->constrained('proyectos')->onDelete('cascade');
+            $table->string('name');        // nombre visible
+            $table->string('slug');
+            $table->unique(['project_id', 'slug']);
             $table->text('description')->nullable();
+            $table->json('schema')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

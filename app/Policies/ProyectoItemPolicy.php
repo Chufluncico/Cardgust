@@ -27,6 +27,7 @@ class ProyectoItemPolicy
         return $this->isOwnerOrCollaborator($user, $item->proyecto);
     }
 
+
     /**
      * Crear items dentro de un proyecto
      */
@@ -34,6 +35,7 @@ class ProyectoItemPolicy
     {
         return $this->isOwnerOrCollaborator($user, $proyecto);
     }
+
 
     /**
      * Editar un item
@@ -43,6 +45,7 @@ class ProyectoItemPolicy
         return $this->isOwnerOrCollaborator($user, $item->proyecto);
     }
 
+
     /**
      * Borrar un item
      */
@@ -50,6 +53,7 @@ class ProyectoItemPolicy
     {
         return $this->isOwnerOrCollaborator($user, $item->proyecto);
     }
+
 
     /**
      * Comprobación común

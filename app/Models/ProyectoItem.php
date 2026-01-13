@@ -18,7 +18,6 @@ class ProyectoItem extends Model
     protected $fillable = [
         'project_id',
         'type',
-        'name',
         'is_public',
     ];
 
@@ -33,13 +32,13 @@ class ProyectoItem extends Model
 
     public function mazo()
     {
-        return $this->hasOne(Mazo::class);
+        return $this->hasOne(Mazo::class, 'project_item_id');
     }
 
 
     public function glosario()
     {
-        return $this->hasOne(Glosario::class);
+        return $this->hasOne(Glosario::class, 'project_item_id');
     }
 
 

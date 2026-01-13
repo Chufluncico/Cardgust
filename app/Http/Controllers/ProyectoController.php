@@ -42,7 +42,12 @@ class ProyectoController extends Controller
         }  
 
         $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255', Rule::unique('proyectos')->where(function ($query) { return $query->where('user_id', auth()->id());}),],
+            'name' => ['required', 'string', 'max:255', 
+                Rule::unique('proyectos')
+                ->where(function ($query) { 
+                    return $query->where('user_id', auth()->id());
+                }),
+            ],
             'description' => ['nullable', 'string'],
         ],
         [
@@ -70,6 +75,9 @@ class ProyectoController extends Controller
         if ($user->cannot('view', $proyecto)) {
             abort(403);
         }
+
+        //$proyecto->load(['proyectoItems.mazo', 'proyectoItems.glosario']);
+
 
         return view('proyectos.show', [
             'proyecto' => $proyecto,

@@ -21,21 +21,6 @@
             
             <flux:spacer />
 
-            @if (!empty($actions))
-                @foreach ($actions as $action)
-                    <flux:button
-                        href="{{ $action['href'] ?? null }}"
-                        icon="{{ $action['icon'] ?? null }}"
-                        iconVariant="{{ $action['iconVariant'] ?? 'outline' }}" 
-                        icon:class="{{ $action['iconClass'] ?? '' }}"
-                        size="sm"
-                        class="{{ $action['class'] ?? '' }}"
-                    >
-                        {{ $action['texto'] }}
-                    </flux:button>
-                @endforeach
-            @endif
-
         </flux:header>
 
 
@@ -46,7 +31,7 @@
                 <a href="{{ route('dashboard') }}" class="me-5 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
                     <x-app-logo title=""/>
                 </a>
-                <flux:sidebar.toggle class="lg:hiddenn" icon="x-mark" />
+                <flux:sidebar.toggle class="lg:hiddenn" icon="x-mark" size="sm" />
             </div>
             
             <flux:navlist variant="outline">

@@ -2,6 +2,7 @@
 
 use App\Models\Proyecto;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
@@ -42,7 +43,7 @@ new class extends Component {
     /**
      * Guardar cambios
      */
-    public function update(): void
+    public function updateOld(): void
     {
         $validated = $this->validate([
             'name' => [
@@ -64,6 +65,75 @@ new class extends Component {
     }
 
 
+    public function update(): void
+    {
+        $validated = $this->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'description' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+        ]);
+
+        // Regenerar slug desde el nombre
+        $slug = Str::slug($validated['name']);
+
+        $exists = Proyecto::where('user_id', $this->user->id)
+            ->where('slug', $slug)
+            ->where('id', '!=', $this->proyecto->id)
+            ->exists();
+
+        if ($exists) {
+            $this->addError(
+                'name',
+                __('Ya existe otro proyecto con este nombre.')
+            );
+            return;
+        }
+
+        // Validar unicidad del slug por usuario, ignorando el proyecto actual
+        /*
+        validator(
+            ['slug' => $slug],
+            [
+                'slug' => [
+                    'required',
+                    Rule::unique('proyectos', 'slug')
+                        ->where(fn ($query) =>
+                            $query->where('user_id', Auth::id())
+                        )
+                        ->ignore($this->proyecto->id),
+                ],
+            ],
+            [
+                'slug.unique' => __('Ya tienes otro proyecto con este nombre.'),
+            ]
+        )->validate();
+        */
+
+        // Actualizar proyecto
+        $this->proyecto->update([
+            'name'        => $validated['name'],
+            'slug'        => $slug,
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        // Emitir evento para feedback UI
+        //$this->dispatch('project-updated', name: $this->proyecto->name, slug: $this->proyecto->slug);
+
+        $this->redirectRoute(
+            'proyectos.show',
+            [$this->proyecto->user->username, $this->proyecto->slug],
+            navigate: true
+        );
+    }
+
+
 
 };
 ?>
@@ -74,7 +144,7 @@ new class extends Component {
 
     @include('partials.project-settings-heading')
 
-    <x-projectSettings.layout
+    <x-settings.projectLayout
         :heading="__('Edit project')"
         :subheading="__('Update your project details')">
 
@@ -115,6 +185,6 @@ new class extends Component {
             </div>
         </form>
 
-    </x-projectSettings.layout>
+    </x-settings.projectLayout>
 
 </section>

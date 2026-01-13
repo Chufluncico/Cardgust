@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Models\ProyectoItem;
+use App\Models\Mazo;
 
 
 class Proyecto extends Model
@@ -26,10 +27,15 @@ class Proyecto extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function items()
+    public function proyectoItems()
     {
         return $this->hasMany(ProyectoItem::class, 'project_id')
             ->orderBy('id');
+    }
+
+    public function mazos()
+    {
+        return $this->hasMany(Mazo::class, 'project_id');
     }
 
 
